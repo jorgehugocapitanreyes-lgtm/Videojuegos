@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videojuegos</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat&display=swap');
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #272727;
+      color: #fff;
+      font-size: 14px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    a {
+      color: #60a5fa;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 20px;
+      background: #020617;
+      padding: 5px 15px;
+      font-size: 14px;
+    }
+
+    .top-bar a {
+      color: #60a5fa;
+      text-decoration: none;
+    }
+
+    .top-bar a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: #020617;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 0 0 10px 10px;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: white;
+    }
+
+    #burger {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        background: #020617;
+        padding: 10px;
+        margin-top: 10px;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      #burger {
+        display: block;
+      }
+
+      .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+      }
+    }
+
+    main {
+      margin-top: 40px;
+      padding: 0 3%;
+    }
+
+    .carousel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin: 40px 0;
+    }
+
+    #carousel-img {
+      width: 600px;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: transform 0.4s ease;
+    }
+
+    #carousel-img:hover {
+      transform: scale(1.08);
+    }
+
+    button {
+      padding: 10px 15px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      transition: 0.3s;
+    }
+
+    #carousel-desc {
+      text-align: center;
+      max-width: 600px;
+      margin: auto;
+      line-height: 1.6;
+      color: #e5e7eb;
+    }
+
+    #info-juegos {
+      margin-top: 80px;
+      padding: 40px;
+      background: #1a1a1a;
+      border-radius: 15px;
+    }
+
+    .game-info {
+      margin-bottom: 40px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid #333;
+    }
+
+    .game-info h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #60a5fa;
+    }
+
+    .game-info p {
+      line-height: 1.7;
+      color: #d1d5db;
+    }
+
+    .game-info span {
+      display: block;
+      margin-top: 10px;
+      color: #9ca3af;
+    }
+
+    footer {
+      background: #020617;
+      text-align: center;
+      padding: 15px;
+      margin-top: 60px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="top-bar">
+  <a href="#zelda">The Legend Of Zelda</a>
+  <a href="#minecraft">Minecraft</a>
+  <a href="#halo">Halo</a>
+  <a href="#world">World War Z</a>
+  <a href="#haikyuu">Haikyuu</a>
+  <a href="#mario">Mario Kart 8</a>
+</div>
+
+<header>
+  <h1>Videojuegos</h1>
+  <div id="burger">☰</div>
+  <nav id="nav">
+    <a href="#">Inicio</a>
+    <a href="#info-juegos">Más info</a>
+  </nav>
+</header>
+
+<main>
+
+  <section>
+    <h2>Juegos Destacados</h2>
+  </section>
+
+  <section class="carousel">
+    <button id="prev">◀</button>
+    <img id="carousel-img" src="" alt="Videojuego">
+    <button id="next">▶</button>
+  </section>
+
+  <p id="carousel-desc"></p>
+
+  <p style="text-align:center;">
+    <a href="#info-juegos">Ver descripción completa ↓</a>
+  </p>
+
+  <section id="info-juegos"></section>
+
+</main>
+
+<footer>
+  <p>© 2026 Videojuegos</p>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+
+  burger.addEventListener('click', () => {
+    nav.classList.toggle('active');
+  });
+
+  const games = [
+    {
+      name: 'The Legend of Zelda',
+      img: 'https://media.vandal.net/m/5-2023/202351018164127_1.jpg',
+      short: 'Aventura y fantasía en un mundo abierto lleno de misterios.',
+      long: 'The Legend of Zelda (ゼルダの伝説, Zeruda no Densetsu), también conocido como THE HYRULE FANTASY, es la primera entrega de la saga homónima, diseñado por Shigeru Miyamoto y desarrollado y publicado por Nintendo. Situado en la tierra de Hyrule, la trama se centra en un chico llamado Link, el protagonista jugable que tiene como objetivo rescatar a la princesa Zelda de las garras de la antagonista principal, Ganon, mediante la recopilación de los ocho fragmentos de la Trifuerza, un poderoso artefacto.',
+      type: 'Ideal para jugadores que disfrutan la exploración, la historia y los retos.'
+    },
+    {
+      name: 'Minecraft',
+      img: 'https://img.gurugamer.com/resize/1200x-/2022/08/04/wallpaper-minecraft-alex-steve-universe-0fb5.jpeg',
+      short: 'Creatividad sin límites en un mundo infinito.',
+      long: 'Minecraft es un juego de mundo abierto que permite construir, explorar y sobrevivir usando la creatividad. No tiene límites y fomenta la imaginación y el trabajo en equipo. Puedes crear tus propios mundos, construir estructuras épicas y compartirlas con amigos o jugar en servidores comunitarios.',
+      type: 'Perfecto para jugadores creativos, casuales y cooperativos.'
+    },
+    {
+      name: 'Halo',
+      img: 'https://rectifygaming.com/wp-content/uploads/2022/09/halo-infinite-season-3-news.jpg',
+      short: 'Acción y ciencia ficción en primera persona.',
+      long: 'Halo es una franquicia de disparos en primera persona ambientada en un futuro de ciencia ficción. Se centra en la guerra entre la humanidad y una alianza alienígena llamada Covenant. El jugador controla a Master Chief, un supersoldado mejorado, en campañas épicas y modos multijugador competitivos.',
+      type: 'Recomendado para jugadores competitivos y fans de la acción.'
+    },
+    {
+      name: 'Super Smash Bros',
+      img: 'https://wallpapers.com/images/hd/super-smash-bros-ultimate-universe-lp4qebuzer6brw57.jpg',
+      short: 'Peleas rápidas con personajes icónicos.',
+      long: 'Super Smash Bros Ultimate es un juego de lucha crossover con personajes de diferentes franquicias de videojuegos. Combates rápidos y estratégicos en arenas variadas con amigos o en línea.',
+      type: 'Excelente para jugadores casuales y competitivos.'
+    },
+    {
+      name: 'Haikyuu',
+      img: 'https://static.wixstatic.com/media/fdb061_c8b2024c471b43b8b88fe2c21a1c4a2d~mv2.jpg',
+      short: 'Deporte, estrategia y trabajo en equipo.',
+      long: 'Haikyuu!! Fly High es un juego basado en el anime de voleibol, donde formas el equipo ideal, desafías rivales y revives momentos icónicos del anime. Incluye efectos 3D y voces originales para una experiencia inmersiva.',
+      type: 'Ideal para fans del deporte y del anime.'
+    },
+    {
+      name: 'World War Z',
+      img: 'https://saber.games/wp-content/uploads/2024/09/WWZA-Battle-of-Arizona-Key-Art-scaled.jpg',
+      short: 'Acción cooperativa contra zombis.',
+      long: 'World War Z: Aftermath es un shooter cooperativo en tercera persona donde los jugadores luchan juntos contra hordas de zombis insaciables. Puedes jugar con amigos o con IA en diferentes escenarios inspirados en ciudades reales.',
+      type: 'Perfecto para jugadores cooperativos y amantes de la acción intensa.'
+    },
+    {
+      name: 'Mario Kart',
+      img: 'https://www.nintenderos.com/wp-content/uploads/2023/09/mario-kart-8-deluxe-y1.jpg',
+      short: 'Carreras divertidas y caóticas.',
+      long: 'Mario Kart es una serie de juegos de carreras de karts con personajes de Nintendo. Compite en pistas coloridas, usa potenciadores y diviértete en partidas multijugador con amigos o en línea.',
+      type: 'Ideal para todo tipo de jugadores y partidas en grupo.'
+    }
+  ];
+
+  let index = 0;
+  const img = document.getElementById('carousel-img');
+  const desc = document.getElementById('carousel-desc');
+  const info = document.getElementById('info-juegos');
+
+  function updateGame() {
+    img.src = games[index].img;
+    desc.textContent = games[index].short;
+  }
+
+  updateGame();
+
+  document.getElementById('next').onclick = () => {
+    index = (index + 1) % games.length;
+    updateGame();
+  };
+
+  document.getElementById('prev').onclick = () => {
+    index = (index - 1 + games.length) % games.length;
+    updateGame();
+  };
+
+  games.forEach(game => {
+    info.innerHTML += `
+        <h3>${game.name}</h3>
+      <div class="game-info" id="${game.id}">
+        <p>${game.long}</p>
+        <span>${game.type}</span>
+      </div>
+    `;
+  });
+
+  setInterval(() => {
+    index = (index + 1) % games.length;
+    updateGame();
+  }, 4000);
+</script>
+
+</body>
+</html>
